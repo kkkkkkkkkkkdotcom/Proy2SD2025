@@ -1,0 +1,51 @@
+{
+  "distribuidor_id": "DIST-CURICO",
+  "nombre": "Distribuidor Curicó",
+  "ciudad": "Curicó",
+  "red": {
+    "ip_local": "0.0.0.0",
+    "puerto_local": 9090,
+    "max_conexiones": 10
+  },
+  "central": {
+    "host": "192.168.10.100",
+    "puerto": 5000
+  },
+  "margen_utilidad": 5.0,
+  "base_datos": {
+    "archivo": "distribuidor_curico.db",
+    "backup_intervalo": 3600,
+    "backup_directorio": "./backups"
+  },
+  "sincronizacion": {
+    "intervalo_automatica": 300,
+    "max_transacciones_pendientes": 100,
+    "reintentos": 3
+  },
+  "heartbeat": {
+    "intervalo": 30,
+    "timeout": 10
+  },
+  "surtidores_permitidos": [
+    {
+      "id": "SURT-001",
+      "tipo_combustible": "93",
+      "descripcion": "Surtidor 1 - Gasolina 93"
+    },
+    {
+      "id": "SURT-002",
+      "tipo_combustible": "95",
+      "descripcion": "Surtidor 2 - Gasolina 95"
+    },
+    {
+      "id": "SURT-003",
+      "tipo_combustible": "DIESEL",
+      "descripcion": "Surtidor 3 - Diesel"
+    }
+  ],
+  "interfaz": {
+    "titulo": "Distribuidor Curicó",
+    "ancho": 900,
+    "alto": 700
+  }
+}

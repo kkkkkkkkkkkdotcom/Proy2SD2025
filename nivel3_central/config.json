@@ -1,0 +1,55 @@
+{
+  "central_id": "CENTRAL-MATRIZ",
+  "nombre": "Casa Matriz - Sistema Central",
+  "red": {
+    "ip": "0.0.0.0",
+    "puerto": 5000,
+    "max_conexiones": 20
+  },
+  "base_datos": {
+    "archivo": "central.db",
+    "backup_intervalo": 3600,
+    "backup_directorio": "./backups"
+  },
+  "precios_base": {
+    "93": 1500,
+    "95": 1600,
+    "97": 1700,
+    "DIESEL": 1400,
+    "KEROSENE": 1300
+  },
+  "distribuidores": [
+    {
+      "id": "DIST-CURICO",
+      "nombre": "Distribuidor Curicó",
+      "ciudad": "Curicó",
+      "ip": "192.168.20.100",
+      "puerto": 9090,
+      "margen_sugerido": 5.0
+    },
+    {
+      "id": "DIST-CHIMBARONGO",
+      "nombre": "Distribuidor Chimbarongo",
+      "ciudad": "Chimbarongo",
+      "ip": "192.168.30.100",
+      "puerto": 9090,
+      "margen_sugerido": 5.0
+    }
+  ],
+  "heartbeat": {
+    "intervalo": 30,
+    "timeout": 60,
+    "max_fallos": 3
+  },
+  "reportes": {
+    "formato_exportacion": "CSV",
+    "directorio": "./reportes",
+    "incluir_graficos": true
+  },
+  "interfaz": {
+    "titulo": "Sistema Central - Casa Matriz",
+    "ancho": 1200,
+    "alto": 800,
+    "tema": "claro"
+  }
+}

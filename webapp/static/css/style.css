@@ -1,0 +1,295 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
+    min-height: 100vh;
+    padding: 20px;
+    color: #e0e0e0;
+}
+
+.container {
+    max-width: 1600px;
+    margin: 0 auto;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: linear-gradient(135deg, #1e1e2e 0%, #2a2a3e 100%);
+    padding: 20px 30px;
+    border-radius: 15px;
+    margin-bottom: 30px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    border: 1px solid rgba(255,255,255,0.1);
+}
+
+h1 {
+    color: #00d4ff;
+    font-size: 28px;
+    text-shadow: 0 0 10px rgba(0, 212, 255, 0.5);
+}
+
+.status-indicator {
+    padding: 8px 16px;
+    border-radius: 20px;
+    background: rgba(220, 53, 69, 0.2);
+    color: #ff6b6b;
+    font-weight: bold;
+    border: 1px solid #ff6b6b;
+}
+
+.status-indicator.connected {
+    background: rgba(40, 167, 69, 0.2);
+    color: #51cf66;
+    border: 1px solid #51cf66;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 20px;
+}
+
+.card {
+    background: linear-gradient(135deg, #1e1e2e 0%, #2a2a3e 100%);
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    border: 1px solid rgba(255,255,255,0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 40px rgba(0, 212, 255, 0.3);
+}
+
+.card h2 {
+    color: #00d4ff;
+    margin-bottom: 15px;
+    font-size: 20px;
+    text-shadow: 0 0 10px rgba(0, 212, 255, 0.5);
+}
+
+.card p {
+    color: #b0b0b0;
+    margin: 10px 0;
+    font-size: 16px;
+}
+
+.card span {
+    color: #00d4ff;
+    font-weight: bold;
+    font-size: 24px;
+}
+
+.full-width {
+    grid-column: 1 / -1;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+
+th, td {
+    padding: 12px;
+    text-align: left;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+th {
+    background: rgba(0, 212, 255, 0.1);
+    font-weight: 600;
+    color: #00d4ff;
+}
+
+td {
+    color: #b0b0b0;
+}
+
+.badge {
+    padding: 4px 12px;
+    border-radius: 12px;
+    background: rgba(0, 212, 255, 0.2);
+    color: #00d4ff;
+    font-size: 12px;
+    border: 1px solid #00d4ff;
+}
+
+.admin-panel {
+    background: linear-gradient(135deg, #1e1e2e 0%, #2a2a3e 100%);
+    padding: 25px;
+    border-radius: 15px;
+    margin-bottom: 30px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    border: 1px solid rgba(255,255,255,0.1);
+}
+
+.admin-panel h2 {
+    color: #00d4ff;
+    margin-bottom: 20px;
+    text-shadow: 0 0 10px rgba(0, 212, 255, 0.5);
+}
+
+.admin-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+    gap: 20px;
+}
+
+.admin-card {
+    padding: 20px;
+    border: 2px solid rgba(0, 212, 255, 0.3);
+    border-radius: 10px;
+    background: rgba(0, 212, 255, 0.05);
+}
+
+.admin-card h3 {
+    color: #00d4ff;
+    margin-bottom: 15px;
+    font-size: 18px;
+}
+
+.precio-item {
+    display: grid;
+    grid-template-columns: 100px 1fr auto;
+    gap: 10px;
+    align-items: center;
+    margin-bottom: 15px;
+    padding: 10px;
+    background: rgba(255,255,255,0.05);
+    border-radius: 8px;
+    border: 1px solid rgba(255,255,255,0.1);
+}
+
+.precio-item label {
+    font-weight: bold;
+    color: #00d4ff;
+}
+
+.precio-item input {
+    padding: 8px;
+    border: 1px solid rgba(0, 212, 255, 0.3);
+    border-radius: 5px;
+    font-size: 14px;
+    background: rgba(0,0,0,0.3);
+    color: #e0e0e0;
+}
+
+.precio-item input:focus {
+    outline: none;
+    border-color: #00d4ff;
+    box-shadow: 0 0 10px rgba(0, 212, 255, 0.3);
+}
+
+.precio-item button {
+    padding: 8px 16px;
+    background: linear-gradient(135deg, #00d4ff 0%, #0099cc 100%);
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: all 0.3s ease;
+}
+
+.precio-item button:hover {
+    background: linear-gradient(135deg, #0099cc 0%, #007acc 100%);
+    box-shadow: 0 5px 15px rgba(0, 212, 255, 0.4);
+    transform: translateY(-2px);
+}
+
+.precio-item small {
+    grid-column: 1 / -1;
+    color: #888;
+    font-size: 11px;
+}
+
+.margen-control {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.margen-control label {
+    font-weight: bold;
+    color: #b0b0b0;
+}
+
+.margen-control #margen-actual {
+    color: #00d4ff;
+    font-size: 20px;
+}
+
+.margen-control input {
+    padding: 10px;
+    border: 2px solid rgba(0, 212, 255, 0.3);
+    border-radius: 5px;
+    font-size: 16px;
+    background: rgba(0,0,0,0.3);
+    color: #e0e0e0;
+}
+
+.margen-control input:focus {
+    outline: none;
+    border-color: #00d4ff;
+    box-shadow: 0 0 10px rgba(0, 212, 255, 0.3);
+}
+
+.margen-control button {
+    padding: 12px;
+    background: linear-gradient(135deg, #00d4ff 0%, #0099cc 100%);
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 16px;
+    transition: all 0.3s ease;
+}
+
+.margen-control button:hover {
+    background: linear-gradient(135deg, #0099cc 0%, #007acc 100%);
+    box-shadow: 0 5px 15px rgba(0, 212, 255, 0.4);
+    transform: translateY(-2px);
+}
+
+/* Estilos para gráficos */
+.chart-container {
+    position: relative;
+    height: 300px;
+    margin-top: 20px;
+}
+
+canvas {
+    background: rgba(0,0,0,0.2);
+    border-radius: 10px;
+    padding: 10px;
+}
+
+/* Scrollbar personalizada */
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: rgba(0,0,0,0.2);
+    border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(135deg, #00d4ff 0%, #0099cc 100%);
+    border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(135deg, #0099cc 0%, #007acc 100%);
+}

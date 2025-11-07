@@ -1,0 +1,20 @@
+{
+  "surtidor_id": "SURT-001",
+  "tipo_combustible": "93",
+  "distribuidor": {
+    "host": "192.168.20.100",
+    "puerto": 9090
+  },
+  "capacidad_tanque": 100.0,
+  "velocidad_despacho": 10.0,
+  "precio_inicial": 1500,
+  "intervalo_heartbeat": 30,
+  "timeout_conexion": 10,
+  "reintentos_conexion": 5,
+  "interfaz": {
+    "titulo": "Surtidor Gasolina 93",
+    "color_principal": "#2196F3",
+    "ancho": 400,
+    "alto": 500
+  }
+}

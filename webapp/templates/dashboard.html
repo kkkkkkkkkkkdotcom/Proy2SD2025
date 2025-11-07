@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema Distribuido - Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="https://cdn.socket.io/4.5.4/socket.io.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Dashboard Sistema Distribuido</h1>
+            <div id="status" class="status-indicator">Desconectado</div>
+        </header>
+
+        <!-- Panel de Administración -->
+        <div class="admin-panel">
+            <h2>Panel de Administración</h2>
+            
+            <div class="admin-grid">
+                <!-- Control de Precios Central -->
+                <div class="admin-card">
+                    <h3>Precios Base (Central)</h3>
+                    <div id="precios-container"></div>
+                </div>
+                
+                <!-- Control de Margen Distribuidor -->
+                <div class="admin-card">
+                    <h3>Margen de Utilidad (Distribuidor)</h3>
+                    <div class="margen-control">
+                        <label for="margen-input">Margen actual: <span id="margen-actual">5</span>%</label>
+                        <input type="number" id="margen-input" min="0" max="100" step="0.1" value="5">
+                        <button onclick="actualizarMargen()">Actualizar Margen</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="grid">
+            <!-- Nivel 1: Surtidores -->
+            <div class="card">
+                <h2>Nivel 1 - Surtidores</h2>
+                <div id="surtidores-info">
+                    <p>Activos: <span id="surtidores-activos">0</span></p>
+                    <p>Inactivos: <span id="surtidores-inactivos">0</span></p>
+                </div>
+                <div class="chart-container">
+                    <canvas id="chartSurtidores"></canvas>
+                </div>
+            </div>
+
+            <!-- Nivel 2: Distribuidor -->
+            <div class="card">
+                <h2>Nivel 2 - Distribuidor</h2>
+                <div id="distribuidor-info">
+                    <p>En cola: <span id="distribuidor-cola">0</span></p>
+                    <p>Procesadas: <span id="distribuidor-procesadas">0</span></p>
+                </div>
+                <div class="chart-container">
+                    <canvas id="chartDistribuidor"></canvas>
+                </div>
+            </div>
+
+            <!-- Nivel 3: Central -->
+            <div class="card">
+                <h2>Nivel 3 - Central</h2>
+                <div id="central-info">
+                    <p>Total Transacciones: <span id="central-total">0</span></p>
+                    <p>Ventas Hoy: $<span id="central-ventas">0</span></p>
+                </div>
+                <div class="chart-container">
+                    <canvas id="chartCentral"></canvas>
+                </div>
+            </div>
+
+            <!-- Gráfico de Ventas por Surtidor -->
+            <div class="card full-width">
+                <h2>Ventas por Surtidor</h2>
+                <div class="chart-container" style="height: 400px;">
+                    <canvas id="chartVentasSurtidor"></canvas>
+                </div>
+            </div>
+
+            <!-- Gráfico de Combustibles Más Vendidos -->
+            <div class="card">
+                <h2>Combustibles Más Vendidos</h2>
+                <div class="chart-container">
+                    <canvas id="chartCombustibles"></canvas>
+                </div>
+            </div>
+
+            <!-- Gráfico de Transacciones en Tiempo Real -->
+            <div class="card">
+                <h2>Transacciones en Tiempo Real</h2>
+                <div class="chart-container">
+                    <canvas id="chartTiempoReal"></canvas>
+                </div>
+            </div>
+
+            <!-- Últimas Transacciones -->
+            <div class="card full-width">
+                <h2>Últimas Transacciones</h2>
+                <table id="transacciones-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Timestamp</th>
+                            <th>Surtidor</th>
+                            <th>Monto</th>
+                            <th>Estado</th>
+                        </tr>
+                    </thead>
+                    <tbody id="transacciones-body">
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
